@@ -1,0 +1,324 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(rgba(247, 247, 245, 0.82), rgba(247, 247, 245, 0.82)),
+                url('bgAudio.jpeg') no-repeat center center fixed;
+    background-size: cover;
+    color: #18181B;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 20px;
+}
+
+.container {
+    max-width: 720px;
+    width: 100%;
+    text-align: center;
+    padding: 20px;
+}
+
+header {
+    margin-bottom: 30px;
+}
+
+.presenter {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #3F3F46;
+    margin-bottom: 6px;
+    letter-spacing: 0.4px;
+}
+
+header h1 {
+    font-size: 1.85rem;
+    color: #18181B;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.instrument-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(220px, 280px));
+    justify-content: center;
+    gap: 24px;
+}
+
+.card {
+    --accent: #18181B;
+    width: 100%;
+    min-height: 156px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-family: inherit;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1.5px solid #27272A;
+    border-radius: 18px;
+    padding: 26px 20px;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(24, 24, 27, 0.06);
+}
+
+.card[data-instrument="guitar"] { --accent: #D97736; }
+.card[data-instrument="piano"] { --accent: #3B82F6; }
+.card[data-instrument="ukulele"] { --accent: #EAB308; }
+.card[data-instrument="harmonium"] { --accent: #9F2B25; }
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.key-badge {
+    position: absolute;
+    top: 11px;
+    left: 12px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #71717A;
+    background: #F4F4F5;
+    border: 1px solid #E4E4E7;
+    border-radius: 6px;
+    padding: 2px 7px;
+}
+
+.card:hover,
+.card:focus-visible {
+    outline: none;
+    transform: translateY(-5px);
+    border-color: var(--accent);
+    box-shadow: 0 12px 26px rgba(24, 24, 27, 0.12);
+    background: #FFFFFF;
+}
+
+.card.playing {
+    border-color: var(--accent);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 0 0 2px var(--accent), 0 14px 30px rgba(24, 24, 27, 0.15);
+    background: #FFFFFF;
+}
+
+.icon {
+    font-size: 2.6rem;
+    margin-bottom: 10px;
+}
+
+.card h2 {
+    font-size: 1.45rem;
+    font-weight: 600;
+    color: #18181B;
+    margin-bottom: 12px;
+}
+
+.wave {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    height: 18px;
+    gap: 4px;
+    opacity: 0.25;
+    transition: opacity 0.25s ease;
+}
+
+.card.playing .wave {
+    opacity: 1;
+}
+
+.wave span {
+    width: 4px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: height 0.2s ease;
+}
+
+.card.playing .wave span {
+    animation: bounce 0.6s infinite alternate;
+}
+
+.card.playing .wave span:nth-child(2) { animation-delay: 0.15s; }
+.card.playing .wave span:nth-child(3) { animation-delay: 0.3s; }
+.card.playing .wave span:nth-child(4) { animation-delay: 0.45s; }
+
+@keyframes bounce {
+    from { height: 6px; }
+    to { height: 18px; }
+}
+
+.status-message {
+    min-height: 22px;
+    margin-top: 18px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #3F3F46;
+}
+
+/* স্কেচ অনুযায়ী কন্ট্রোল প্যানেল */
+.player-panel {
+    max-width: 584px;
+    margin: 10px auto 0;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1.5px solid #27272A;
+    border-radius: 14px;
+    padding: 14px 18px;
+    box-shadow: 0 4px 14px rgba(24, 24, 27, 0.05);
+}
+
+.progress-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.time-text {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #52525B;
+    min-width: 36px;
+    font-variant-numeric: tabular-nums;
+}
+
+#progress-bar {
+    flex: 1;
+    height: 6px;
+    accent-color: #18181B;
+    cursor: pointer;
+}
+
+.controls-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.control-pill,
+.stop-btn {
+    background: #FFFFFF;
+    color: #18181B;
+    border: 1.5px solid #27272A;
+    padding: 9px 22px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.control-pill:hover,
+.stop-btn:hover,
+.control-pill:focus-visible,
+.stop-btn:focus-visible {
+    outline: none;
+    background: #F4F4F5;
+    transform: translateY(-1px);
+}
+
+.control-pill.active {
+    background: #18181B;
+    color: #FFFFFF;
+    border-color: #18181B;
+}
+
+.stop-btn:active,
+.control-pill:active {
+    transform: scale(0.98);
+}
+
+.volume-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 8px;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    font-size: 1.15rem;
+    cursor: pointer;
+    line-height: 1;
+}
+
+#volume-slider {
+    width: 90px;
+    accent-color: #18181B;
+    cursor: pointer;
+}
+
+.volume-text {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #18181B;
+    min-width: 36px;
+    text-align: right;
+}
+
+/* স্কেচ অনুযায়ী ড্যাশড বিভাজক ও ফুটার */
+.site-footer {
+    max-width: 584px;
+    margin: 26px auto 0;
+    padding-top: 16px;
+    border-top: 1.5px dashed #52525B;
+}
+
+.footer-brand {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #18181B;
+    margin-bottom: 6px;
+}
+
+.footer-credit {
+    text-align: center;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #27272A;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1.45rem;
+    }
+
+    .instrument-grid {
+        grid-template-columns: 1fr;
+        max-width: 340px;
+        margin: 0 auto;
+        gap: 16px;
+    }
+
+    .card {
+        min-height: 132px;
+        padding: 22px 16px;
+    }
+
+    .player-panel,
+    .site-footer {
+        max-width: 340px;
+    }
+
+    .controls-row {
+        justify-content: center;
+    }
+}

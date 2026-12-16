@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ABM Presents Sound Explorer — Click on any to hear sound">
+    <title>ABM Presents` Sound Explorer</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318181B'/%3E%3Cpath d='M40 16v24.5a7.5 7.5 0 1 1-4-6.6V23l-12 3v17.5a7.5 7.5 0 1 1-4-6.6V20l20-5v1z' fill='%23F59E0B'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styleAudio.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Click any to hear sound</h1>
+        </header>
+
+        <main class="instrument-grid">
+            <button type="button" class="card" data-instrument="guitar" aria-label="Guitar">
+                <span class="key-badge" aria-hidden="true">1</span>
+                <div class="icon">🎸</div>
+                <h2>Guitar</h2>
+                <div class="wave" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            </button>
+
+            <button type="button" class="card" data-instrument="piano" aria-label="Piano">
+                <span class="key-badge" aria-hidden="true">2</span>
+                <div class="icon">🎹</div>
+                <h2>Piano</h2>
+                <div class="wave" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            </button>
+
+            <button type="button" class="card" data-instrument="ukulele" aria-label="Ukulele">
+                <span class="key-badge" aria-hidden="true">3</span>
+                <div class="icon">🎶</div>
+                <h2>Ukulele</h2>
+                <div class="wave" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            </button>
+
+            <button type="button" class="card" data-instrument="harmonium" aria-label="Harmonium">
+                <span class="key-badge" aria-hidden="true">4</span>
+                <div class="icon">🪗</div>
+                <h2>Harmonium</h2>
+                <div class="wave" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            </button>
+        </main>
+
+        <div id="status-message" class="status-message" role="status" aria-live="polite"></div>
+
+        <section class="player-panel" aria-label="Audio Controls">
+            <div class="progress-box">
+                <span id="current-time" class="time-text">0:00</span>
+                <input id="progress-bar" type="range" min="0" max="100" value="0" step="0.1" aria-label="Audio Progress">
+                <span id="duration-time" class="time-text">0:00</span>
+            </div>
+
+            <div class="controls-row">
+                <button id="loop-btn" type="button" class="control-pill" aria-pressed="false" title="Toggle Loop (L)">
+                    Loop
+                </button>
+
+                <button id="stop-all-btn" type="button" class="stop-btn">Stop</button>
+
+                <div class="volume-box">
+                    <button id="mute-btn" type="button" class="icon-btn" aria-label="Mute or Unmute" title="Mute (M)">🔊</button>
+                    <input id="volume-slider" type="range" min="0" max="100" value="85" aria-label="Volume Slider">
+                    <span id="volume-value" class="volume-text">85%</span>
+                </div>
+            </div>
+        </section>
+
+        <footer class="site-footer">
+            <div class="footer-credit">Created by ABM</div>
+        </footer>
+    </div>
+
+    <script src="scriptAudio.js"></script>
+</body>
+</html>
